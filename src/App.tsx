@@ -1,10 +1,15 @@
+import { BrowserRouter as Router, useRoutes } from "react-router-dom";
+import routes from "./routes/RouteConfig";
+
+function AppRoutes() {
+  return useRoutes(routes);
+}
+
 function App() {
   return (
-    <>
-      <p className="text-red-700 underline">
-        Click on the Vite and React logos to learn more about
-      </p>
-    </>
+    <Router>
+      <AppRoutes />
+    </Router>
   );
 }
 
