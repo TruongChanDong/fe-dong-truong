@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { useState, useEffect } from "react";
 import { fetchProducts } from "../api/productApi";
@@ -22,16 +21,17 @@ export default function FeatureProduct() {
   useEffect(() => {
     const loadProducts = async () => {
       try {
-        const data = await fetchProducts();
-        setProducts(data);
-      } catch (error: any) {
-        setError("Failed to load featured products");
-      } finally {
+        const fetchedProducts = await fetchProducts();
+        setProducts(fetchedProducts.products);
+        setLoading(false);
+      } catch (err) {
+        setError("Failed to load products");
         setLoading(false);
       }
     };
+
     loadProducts();
-  }, [t]);
+  }, []);
 
   if (loading)
     return <div className="text-center">Loading featured products...</div>;

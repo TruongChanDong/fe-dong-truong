@@ -11,7 +11,7 @@ import {
   PopoverPanel,
 } from "@headlessui/react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
-import { useAppDispatch } from "../hook/useAuth";
+import { useAppDispatch } from "../hooks/useAuth";
 import { logout } from "../redux/slice/authSlice";
 import { useSelector } from "react-redux";
 import { RootState } from "../redux/store";

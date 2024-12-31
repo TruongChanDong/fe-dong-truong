@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import Pagination from "./Pagination";
@@ -6,16 +7,18 @@ import { fetchProducts } from "../api/productApi";
 import { addToCart } from "../redux/slice/cartSlice";
 import { useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { useAuth } from "../hook/useAuth";
+import { useAuth } from "../hooks/useAuth";
 
 interface ProductListProps {
   searchTerm: string;
 }
 
 const ProductsList: React.FC<ProductListProps> = ({ searchTerm }) => {
-  const { t } = useTranslation(); // Initialize translation hook
+  const { t } = useTranslation();
   const [products, setProducts] = useState<any[]>([]);
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [, setLoading] = useState(true);
+  const [, setError] = useState<string | null>(null);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { isLoggedIn } = useAuth();
@@ -24,10 +27,12 @@ const ProductsList: React.FC<ProductListProps> = ({ searchTerm }) => {
   useEffect(() => {
     const loadProducts = async () => {
       try {
-        const data = await fetchProducts();
-        setProducts(data);
-      } catch (err: any) {
-        console.error(err.message);
+        const fetchedProducts = await fetchProducts();
+        setProducts(fetchedProducts.products);
+        setLoading(false);
+      } catch (err) {
+        setError("Failed to load products");
+        setLoading(false);
       }
     };
 

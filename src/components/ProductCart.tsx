@@ -6,7 +6,7 @@ import {
 } from "../redux/slice/cartSlice";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useAuth } from "../hook/useAuth";
+import { useAuth } from "../hooks/useAuth";
 
 const ProductCart = () => {
   const { t } = useTranslation();

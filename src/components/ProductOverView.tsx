@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { addToCart } from "../redux/slice/cartSlice";
 import { useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { useAuth } from "../hook/useAuth";
+import { useAuth } from "../hooks/useAuth";
 import { fetchProduct } from "../api/productApi";
 
 const ProductOverView = () => {
@@ -34,8 +34,10 @@ const ProductOverView = () => {
   useEffect(() => {
     const fetchProductData = async () => {
       try {
-        const data = await fetchProduct(id!);
-        setProduct(data);
+        if (id) {
+          const data = await fetchProduct(id);
+          setProduct(data);
+        }
         setLoading(false);
       } catch (err: any) {
         setError(err.message);

@@ -1,7 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, Link } from "react-router-dom";
-import { useAppDispatch, useAppSelector } from "../hook/useAuth";
+import { useAppDispatch, useAppSelector } from "../hooks/useAuth";
 import { login } from "../redux/slice/authSlice";
 import { getUserRole } from "../api/userApi";
 import { useTranslation } from "react-i18next";

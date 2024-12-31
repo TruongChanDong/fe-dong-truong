@@ -20,14 +20,15 @@ const initialState: ProductState = {
   products: [],
   loading: false,
   error: null,
-  
 };
 
 export const fetchProducts = createAsyncThunk(
   "products/fetchProducts",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get("https://api.escuelajs.co/api/v1/products");
+      const response = await axios.get(
+        "https://api.escuelajs.co/api/v1/products"
+      );
       return response.data;
     } catch (error: any) {
       return rejectWithValue(error.message);
@@ -43,10 +44,12 @@ const productSlice = createSlice({
       state.products = action.payload;
     },
     addProduct: (state, action: PayloadAction<Product>) => {
-        state.products.push(action.payload);
+      state.products.push(action.payload);
     },
     deleteProduct: (state, action: PayloadAction<number>) => {
-      state.products = state.products.filter((product) => product.id !== action.payload);
+      state.products = state.products.filter(
+        (product) => product.id !== action.payload
+      );
     },
     updateProduct: (state, action: PayloadAction<Product>) => {
       const index = state.products.findIndex((p) => p.id === action.payload.id);
@@ -60,10 +63,13 @@ const productSlice = createSlice({
       .addCase(fetchProducts.pending, (state) => {
         state.loading = true;
       })
-      .addCase(fetchProducts.fulfilled, (state, action: PayloadAction<Product[]>) => {
-        state.products = action.payload;
-        state.loading = false;
-      })
+      .addCase(
+        fetchProducts.fulfilled,
+        (state, action: PayloadAction<Product[]>) => {
+          state.products = action.payload;
+          state.loading = false;
+        }
+      )
       .addCase(fetchProducts.rejected, (state, action: PayloadAction<any>) => {
         state.loading = false;
         state.error = action.payload;
@@ -71,6 +77,7 @@ const productSlice = createSlice({
   },
 });
 
-export const {setProducts,addProduct, deleteProduct, updateProduct } = productSlice.actions;
+export const { setProducts, addProduct, deleteProduct, updateProduct } =
+  productSlice.actions;
 
 export default productSlice.reducer;
