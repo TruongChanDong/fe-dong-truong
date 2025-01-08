@@ -26,12 +26,10 @@ axiosJWT.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    // Handle 401 Unauthorized errors
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
       try {
-        // Try to refresh the token
         const refreshToken = localStorage.getItem("refresh_token");
         if (!refreshToken) {
           throw new Error("No refresh token available");
@@ -42,16 +40,13 @@ axiosJWT.interceptors.response.use(
         });
         const { accessToken } = response.data;
 
-        // Update localStorage and axios headers
         localStorage.setItem("access_token", accessToken);
         axiosJWT.defaults.headers.common[
           "Authorization"
         ] = `Bearer ${accessToken}`;
 
-        // Retry the original request
         return axiosJWT(originalRequest);
       } catch (refreshError) {
-        // If refresh fails, clear auth state
         localStorage.removeItem("access_token");
         localStorage.removeItem("refresh_token");
         return Promise.reject(refreshError);

@@ -1,23 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { getUserRole, loginUser } from "../../api/userApi";
+import { AuthState } from "../../types/user";
 
-interface AuthState {
-  user: User | null;
-  token: string | null;
-  loading: boolean;
-  error: string | null;
-}
-
-interface User {
-  id: number;
-  firstName: string;
-  lastName: string;
-  email: string;
-  username: string;
-  role: string;
-  token: string;
-}
+const initialAuthState: AuthState = {
+  user: null,
+  token: null,
+  loading: false,
+  error: null,
+};
 
 const loadState = (): AuthState => {
   try {
@@ -26,13 +17,6 @@ const loadState = (): AuthState => {
   } catch {
     return initialAuthState;
   }
-};
-
-const initialAuthState: AuthState = {
-  user: null,
-  token: null,
-  loading: false,
-  error: null,
 };
 
 export const login = createAsyncThunk(

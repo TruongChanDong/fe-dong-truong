@@ -1,19 +1,9 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-
-export interface CartItem {
-  id: number;
-  title: string;
-  price: number;
-  quantity: number;
-  image: string;
-}
-
-interface CartState {
-  items: CartItem[];
-}
+import { CartItem, CartState } from "../../types/cart";
 
 const initialState: CartState = {
   items: [],
+  totalQuantity: 0,
 };
 
 const cartSlice = createSlice({
@@ -21,6 +11,7 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     addToCart(state, action: PayloadAction<Omit<CartItem, "quantity">>) {
+      state.totalQuantity += 1;
       const existingItem = state.items.find(
         (item) => item.id === action.payload.id
       );
@@ -35,6 +26,7 @@ const cartSlice = createSlice({
     },
     removeFromCart(state, action: PayloadAction<number>) {
       state.items = state.items.filter((item) => item.id !== action.payload);
+      state.totalQuantity -= 1;
     },
     resetCart: (state) => {
       state.items = [];
@@ -44,7 +36,7 @@ const cartSlice = createSlice({
       action: PayloadAction<{ id: number; quantity: number }>
     ) {
       const { id, quantity } = action.payload;
-      const item = state.items.find((item) => item.id === id);
+      const item = state.items.find((item: CartItem) => item.id === id);
       if (item && !isNaN(quantity) && quantity > 0) {
         item.quantity = quantity;
       }

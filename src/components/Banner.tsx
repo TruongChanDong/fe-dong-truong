@@ -1,22 +1,40 @@
 import { useTranslation } from "react-i18next";
+import banner from "../assets/png/Banner-Background.png";
 import { Link } from "react-router-dom";
+import BuyButton from "./elements/buttons/buy";
+import React from "react";
 
 export default function Banner() {
   const { t } = useTranslation();
   return (
-    <section className="relative w-full bg-blue-600 text-white">
+    <section className="relative w-full h-[800px] text-white">
+      {/* Background Image with Overlay */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-30"
-        style={{ backgroundImage: "url('/path-to-your-banner-image.jpg')" }}
-      ></div>
-      <div className="container mx-auto py-32 relative z-10 text-center">
-        <h1 className="text-5xl font-bold mb-6">{t("welcome")}</h1>
-        <p className="text-xl mb-8">{t("description-banner")}</p>
-        <Link
-          to={"/Login"}
-          className="inline-block bg-white text-blue-600 py-3 px-6 rounded-lg text-lg font-semibold hover:bg-gray-100 transition duration-300"
-        >
-          {t("shopNow")}
+        className="absolute inset-0 bg-cover bg-center w-full h-full"
+        style={{
+          backgroundImage: `url(${banner})`,
+        }}
+      >
+        <div className="absolute inset-0 bg-black opacity-30"></div>{" "}
+        {/* Overlay */}
+      </div>
+
+      {/* Banner Content */}
+      <div className="absolute right-4 top-1/4 z-10 flex flex-col items-start justify-center space-y-6 bg-[#FFF3E3] rounded-lg p-6 sm:p-8 md:p-10 max-w-[90%] sm:max-w-[85%] md:max-w-[643px]">
+        <span className="text-sm sm:text-[16px] font-poppins font-semibold text-[#333333]">
+          {t("new-arrival")}
+        </span>
+        <h3 className="text-3xl sm:text-[52px] leading-tight font-poppins font-bold text-[#B88E2F]">
+          {t("discover-our")}
+          <br />
+          {t("new-collection")}
+        </h3>
+        <p className="text-base sm:text-xl max-w-full sm:max-w-lg text-black">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit
+          tellus, luctus nec ullamcorper mattis.
+        </p>
+        <Link to={"/Login"}>
+          <BuyButton />
         </Link>
       </div>
     </section>

@@ -1,20 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import axios from "axios";
-
-interface Product {
-  id: number;
-  title: string;
-  description: string;
-  price: number;
-  images: string[];
-}
-
-interface ProductState {
-  products: Product[];
-  loading: boolean;
-  error: string | null;
-}
+import { Product, ProductState } from "../../types/product";
 
 const initialState: ProductState = {
   products: [],
@@ -39,25 +26,7 @@ export const fetchProducts = createAsyncThunk(
 const productSlice = createSlice({
   name: "product",
   initialState,
-  reducers: {
-    setProducts: (state, action: PayloadAction<Product[]>) => {
-      state.products = action.payload;
-    },
-    addProduct: (state, action: PayloadAction<Product>) => {
-      state.products.push(action.payload);
-    },
-    deleteProduct: (state, action: PayloadAction<number>) => {
-      state.products = state.products.filter(
-        (product) => product.id !== action.payload
-      );
-    },
-    updateProduct: (state, action: PayloadAction<Product>) => {
-      const index = state.products.findIndex((p) => p.id === action.payload.id);
-      if (index !== -1) {
-        state.products[index] = action.payload;
-      }
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(fetchProducts.pending, (state) => {
@@ -76,8 +45,5 @@ const productSlice = createSlice({
       });
   },
 });
-
-export const { setProducts, addProduct, deleteProduct, updateProduct } =
-  productSlice.actions;
 
 export default productSlice.reducer;
