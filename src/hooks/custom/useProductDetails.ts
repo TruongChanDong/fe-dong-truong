@@ -4,7 +4,7 @@ import { fetchProduct } from "../../api/productApi";
 import { Product } from "../../types/product";
 
 export const useProductDetails = (productId: string | undefined) => {
-  const [product, setProduct] = useState<Product | null>(null);
+  const [productDetail, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,5 +29,5 @@ export const useProductDetails = (productId: string | undefined) => {
     fetchProductData();
   }, [productId]);
 
-  return { product, loading, error };
+  return { productDetail, loading, error };
 };

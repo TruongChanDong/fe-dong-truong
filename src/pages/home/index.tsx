@@ -1,8 +1,8 @@
 import React from "react";
-import Banner from "../../components/banner";
-// import FeaturedProducts from "../../components/feature-product";
-// import Slider from "../../components/slider";
-// import Share from "../../components/share";
+import Banner from "../../components/banner/banner";
+import FeaturedProducts from "../../components/feature-product";
+import Slider from "../../components/slider";
+import Share from "../../components/share";
 import Header from "../../components/headers/header";
 
 const Home = () => {
@@ -10,9 +10,9 @@ const Home = () => {
     <div>
       <Header />
       <Banner />
-      {/* <FeaturedProducts />
+      <FeaturedProducts />
       <Slider />
-      <Share /> */}
+      <Share />
     </div>
   );
 };

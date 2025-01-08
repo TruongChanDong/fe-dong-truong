@@ -23,9 +23,10 @@ import { logout } from "../../redux/slice/authSlice";
 import { useTranslation } from "react-i18next";
 import { resetCart } from "../../redux/slice/cartSlice";
 import meubelHouse from "../../assets/png/MeubelHouse_Logo.png";
+import LanguageSwitcher from "../language-switcher";
 import React from "react";
-import { useCart } from "../../hooks/custom/useCart";
 import { toast } from "react-toastify";
+import { useCart } from "../../hooks/useCart";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -134,7 +135,9 @@ export default function Header() {
         </div>
 
         {/* Language Switcher */}
-        <div className="flex">{/* <LanguageSwitcher /> */}</div>
+        <div className="flex">
+          <LanguageSwitcher />
+        </div>
 
         {/* Mobile Menu Button */}
         <div className="lg:hidden flex items-center gap-4">

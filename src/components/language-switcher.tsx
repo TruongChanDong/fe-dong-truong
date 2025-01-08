@@ -31,7 +31,11 @@ const LanguageSwitcher: React.FC = () => {
             onClick={() => handleLanguageChange("en")}
             className="w-full flex justify-center px-2 py-1 hover:bg-gray-100 transition"
           >
-            <img src={usaFlag} alt="English" className="h-5 w-8 rounded" />
+            <img
+              src={usaFlag}
+              alt="English"
+              className="h-5 w-8 rounded object-contain"
+            />
           </button>
           <button
             onClick={() => handleLanguageChange("vi")}

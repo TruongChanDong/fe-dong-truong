@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import { useCart } from "../../../hooks/custom/useCart";
+import { useCart } from "../../../hooks/useCart";
 
 const PlaceOrderButton = () => {
   const { t } = useTranslation();

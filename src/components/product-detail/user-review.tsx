@@ -7,7 +7,7 @@ import { FaStar } from "react-icons/fa";
 
 const UserReview = () => {
   const { id } = useParams();
-  const { product, loading, error } = useProductDetails(id);
+  const { productDetail, loading, error } = useProductDetails(id);
   if (loading)
     return (
       <div className="flex justify-center items-center h-screen">
@@ -18,7 +18,7 @@ const UserReview = () => {
     return (
       <div className="flex justify-center items-center h-screen">{error}</div>
     );
-  if (!product)
+  if (!productDetail)
     return (
       <div className="flex justify-center items-center h-screen">
         {t("no_product_found")}
@@ -27,8 +27,8 @@ const UserReview = () => {
 
   return (
     <div className="flex items-center px-4">
-      {product.reviews && product.reviews.length > 0 ? (
-        product.reviews.map((review: any, index: number) => (
+      {productDetail.reviews && productDetail.reviews.length > 0 ? (
+        productDetail.reviews.map((review: any, index: number) => (
           <div
             key={index}
             className="border border-gray-300 rounded-lg p-6 shadow-lg w-full max-w-xl my-4 mx-3"

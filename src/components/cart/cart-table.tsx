@@ -4,15 +4,15 @@ import { CartItem } from "../../types/cart";
 import { removeFromCart } from "../../redux/slice/cartSlice";
 import { useAuth } from "../../hooks/custom/useAuth";
 import { FaTrash } from "react-icons/fa";
-import { useCart } from "../../hooks/custom/useCart";
 import { useCounter } from "../../hooks/memo/useCounter";
+import { useCart } from "../../hooks/useCart";
 
 const CartTable = () => {
   const { dispatch } = useAuth();
   const { cartItems } = useCart();
   const { handleIncrement, handleDecrement } = useCounter();
 
-  const handleRemove = (id: number) => {
+  const handleRemove = (id: string) => {
     dispatch(removeFromCart(id));
   };
 

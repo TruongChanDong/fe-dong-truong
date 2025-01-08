@@ -2,7 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import CheckOutButton from "../elements/buttons/checkout";
 import usePrice from "../../hooks/memo/usePrice";
-import { useCart } from "../../hooks/custom/useCart";
+import { useCart } from "../../hooks/useCart";
 
 const CheckOutTable = () => {
   const { t } = useTranslation();

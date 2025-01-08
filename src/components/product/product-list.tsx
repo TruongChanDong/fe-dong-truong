@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useFetchProducts } from "../../hooks/effect/product";
 import React, { useState } from "react";
-import CardProduct from "../elements/card";
+import CardProduct from "../card/card";
 import Pagination from "../elements/pagination";
 import usePage from "../../hooks/memo/usePage";
 

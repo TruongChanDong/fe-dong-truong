@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useFetchProducts } from "../hooks/effect/product";
-import CardProduct from "./elements/card";
+import CardProduct from "./card/card";
 import ShowMoreButton from "./elements/buttons/show";
 import { Link } from "react-router-dom";
 import React from "react";

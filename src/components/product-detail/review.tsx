@@ -7,7 +7,7 @@ import UserReview from "./user-review";
 
 const Review = () => {
   const { id } = useParams();
-  const { product, loading, error } = useProductDetails(id);
+  const { productDetail, loading, error } = useProductDetails(id);
   const [activeTab, setActiveTab] = useState("Description");
 
   if (loading)
@@ -20,7 +20,7 @@ const Review = () => {
     return (
       <div className="flex justify-center items-center h-screen">{error}</div>
     );
-  if (!product)
+  if (!productDetail)
     return (
       <div className="flex justify-center items-center h-screen">
         {t("no_product_found")}
@@ -32,7 +32,7 @@ const Review = () => {
       case "Description":
         return (
           <p className="text-center text-[16px] text-[#9f9f9f] font-normal">
-            {product.description || "No description available."}
+            {productDetail.description || "No description available."}
           </p>
         );
       case "Reviews":
@@ -70,14 +70,16 @@ const Review = () => {
         </div>
         <div className="mt-8 text-center">{renderTabContent()}</div>
         <div className="grid grid-cols-2 grid-rows-1 mt-8 gap-4 justify-center">
-          {product.images?.slice(0, 2).map((image: string, index: number) => (
-            <img
-              key={index}
-              alt={`Product image ${index + 1}`}
-              src={image}
-              className="rounded-lg object-cover w-full h-[500px] mt-9"
-            />
-          ))}
+          {productDetail.images
+            ?.slice(0, 2)
+            .map((image: string, index: number) => (
+              <img
+                key={index}
+                alt={`Product image ${index + 1}`}
+                src={image}
+                className="rounded-lg object-cover w-full h-[500px] mt-9"
+              />
+            ))}
         </div>
       </div>
     </>

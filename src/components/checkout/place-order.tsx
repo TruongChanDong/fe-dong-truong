@@ -1,8 +1,8 @@
 import { t } from "i18next";
 import React from "react";
 import OptionPay from "./option";
-import { useCart } from "../../hooks/custom/useCart";
 import usePrice from "../../hooks/memo/usePrice";
+import { useCart } from "../../hooks/useCart";
 
 const PlaceOrder = () => {
   const { cartItems } = useCart();
