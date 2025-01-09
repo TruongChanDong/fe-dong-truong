@@ -1,12 +1,12 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import CheckOutButton from "../elements/buttons/checkout";
 import usePrice from "../../hooks/memo/usePrice";
 import { useCart } from "../../hooks/useCart";
+import Button from "../elements/buttons/button";
 
 const CheckOutTable = () => {
   const { t } = useTranslation();
-  const { cartItems } = useCart();
+  const { cartItems, handleCheckout } = useCart();
   const { subtotal, totalPrice } = usePrice({ cartItems });
 
   return (
@@ -29,7 +29,13 @@ const CheckOutTable = () => {
         </div>
       </div>
       <div className="flex justify-center mt-10">
-        <CheckOutButton />
+        <Button
+          onClick={handleCheckout}
+          className="w-auto h-auto pt-[12px] pb-[12px] pl-[55px] pr-[50px] 
+          rounded-xl bg-transparent border border-black text-[20px] font-normal ml-5"
+        >
+          {"proceed_to_checkout"}
+        </Button>
       </div>
     </div>
   );

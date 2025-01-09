@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import PlaceOrderButton from "../elements/buttons/place-order";
+import Button from "../elements/buttons/button";
+import { useCart } from "../../hooks/useCart";
 
 const OptionPay = () => {
   const { t } = useTranslation();
   const [selectedOption, setSelectedOption] = useState("bank");
+  const { handleOrder } = useCart();
 
   return (
     <div className="font-poppins">
@@ -84,7 +86,13 @@ const OptionPay = () => {
 
       {/* Place Order Button */}
       <div className="text-center mt-6">
-        <PlaceOrderButton />
+        <Button
+          onClick={handleOrder}
+          className="w-auto h-auto pt-[12px] pb-[12px] pl-[55px] pr-[50px] 
+          rounded-xl bg-transparent border border-black text-[20px] font-normal ml-5"
+        >
+          {"proceed_to_checkout"}
+        </Button>
       </div>
     </div>
   );

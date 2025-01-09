@@ -10,8 +10,8 @@ import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
-import ExploreButton from "./elements/buttons/explore";
 import { useTranslation } from "react-i18next";
+import Button from "./elements/buttons/button";
 
 const RoomInspirationGallery = () => {
   const { t } = useTranslation();
@@ -56,7 +56,14 @@ const RoomInspirationGallery = () => {
             </p>
 
             <div className="mt-6 w-auto">
-              <ExploreButton />
+              <Button
+                to="/product"
+                className="bg-primary inline-block text-white px-9 py-3 rounded 
+                hover:bg-white hover:text-[#B88E2F] hover:border-[#B88E2F] *
+                border-[1px] font-bold text-[16px]"
+              >
+                {"explore"}
+              </Button>
             </div>
           </div>
 

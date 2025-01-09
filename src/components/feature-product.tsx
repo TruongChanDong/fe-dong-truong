@@ -1,9 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useFetchProducts } from "../hooks/effect/product";
 import CardProduct from "./card/card";
-import ShowMoreButton from "./elements/buttons/show";
-import { Link } from "react-router-dom";
 import React from "react";
+import Button from "./elements/buttons/button";
 
 export default function FeatureProduct() {
   const { t } = useTranslation();
@@ -28,9 +27,16 @@ export default function FeatureProduct() {
           ))}
         </div>
 
-        <Link to="/product" className="flex justify-center mt-6">
-          <ShowMoreButton />
-        </Link>
+        <div className="flex justify-center">
+          <Button
+            to="/product"
+            className="flex justify-center mt-6 border-[#b88e2f] text-[#b88e2f] 
+          font-semibold text-[16px] border-solid border-[1px]  h-auto bg-transparent pt-[12px] pb-[12px] pr-[74px] pl-[82px]
+         hover:text-white hover:bg-[#b88e2f] hover:border-transparent"
+          >
+            {"show-more"}
+          </Button>
+        </div>
       </div>
     </section>
   );

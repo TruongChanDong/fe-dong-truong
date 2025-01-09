@@ -2,8 +2,15 @@ import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../redux/store";
 import { resetCart, updateQuantity } from "../redux/slice/cartSlice";
 import { useMemo } from "react";
+import { useLink } from "./useLink";
+import { useAuth } from "./custom/useAuth";
+import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export const useCart = () => {
+  const { t } = useTranslation();
+  const { navigate } = useLink();
+  const { isLoggedIn } = useAuth();
   const cartItems = useSelector((state: RootState) => state.cart.items);
   const dispatch = useDispatch();
 
@@ -41,6 +48,20 @@ export const useCart = () => {
     }
   };
 
+  const handleOrder = () => {
+    toast.success(t("order_success"));
+    resetCartAction();
+  };
+
+  const handleCheckout = () => {
+    if (!isLoggedIn) {
+      navigate("/Login");
+      return;
+    }
+
+    navigate("/checkout");
+  };
+
   return {
     cartItems,
     handleIncrement,
@@ -48,5 +69,7 @@ export const useCart = () => {
     quantity,
     resetCartAction,
     dispatch,
+    handleCheckout,
+    handleOrder,
   };
 };
