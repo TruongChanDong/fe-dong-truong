@@ -116,7 +116,10 @@
     "showing_results": "Hiển thị {{start}}-{{end}} trong tổng số {{total}} kết quả",
     "show": "Hiển thị",
     "sort_by": "Sắp xếp theo",
-    "default": "Mặc định"
+    "default": "Mặc định",
+    "price_asc": "Giá: Thấp đến Cao",
+    "price_desc": "Giá: Cao đến Thấp",
+    "rating": "Đánh giá"
   },
   "footer": {
     "companyName": "Funiro.",

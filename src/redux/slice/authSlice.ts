@@ -29,8 +29,6 @@ export const login = createAsyncThunk(
       const response = await loginUser(credentials);
       const role = await getUserRole(response.id, response.accessToken);
 
-      console.log("response", response);
-
       const authData = {
         user: {
           id: response.id,
@@ -38,6 +36,7 @@ export const login = createAsyncThunk(
           email: response.email,
           firstName: response.firstName,
           lastName: response.lastName,
+          image: response.image,
           role,
           token: response.token,
         },
@@ -80,6 +79,7 @@ const authSlice = createSlice({
           username: action.payload.username,
           email: action.payload.email,
           firstName: action.payload.firstName,
+          image: action.payload.image,
           lastName: action.payload.lastName,
           role: action.payload.role,
           token: action.payload.token,

@@ -5,7 +5,7 @@ export interface Product {
   price: number;
   brand: string;
   stock: number;
-  tags: string;
+  tags?: string[];
   sku: string;
   rating: number;
   category: string;
@@ -18,6 +18,11 @@ export interface Product {
     comment: string;
     rating: number;
   }[];
+}
+
+export interface ProductsListProps {
+  itemsPerPage: number;
+  sortBy: string;
 }
 
 export interface ProductState {

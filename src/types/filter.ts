@@ -1,6 +1,10 @@
-import { Product } from "./product";
 
 export interface UseFilterProps {
-  products: Product[];
-  searchTerm: string;
+  start: number;
+  end: number;
+  total: number;
+  itemsPerPage: number;
+  sortBy: string;
+  onItemsPerPageChange: (value: number) => void;
+  onSortByChange: (value: string) => void;
 }

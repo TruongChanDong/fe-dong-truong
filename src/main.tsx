@@ -10,7 +10,7 @@ import App from "./App";
 createRoot(document.getElementById("root")!).render(
   <Provider store={store}>
     <I18nextProvider i18n={i18n}>
-      <div className="w-full h-screen overflow-x-hidden">
+      <div className="w-full ">
         <main className=" ">
           <App />
         </main>

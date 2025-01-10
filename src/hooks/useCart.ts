@@ -1,18 +1,31 @@
 import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../redux/store";
 import { resetCart, updateQuantity } from "../redux/slice/cartSlice";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useLink } from "./useLink";
-import { useAuth } from "./custom/useAuth";
+import { useAuth } from "./useAuth";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
+import usePrice from "./usePrice";
 
 export const useCart = () => {
   const { t } = useTranslation();
   const { navigate } = useLink();
-  const { isLoggedIn } = useAuth();
   const cartItems = useSelector((state: RootState) => state.cart.items);
   const dispatch = useDispatch();
+
+  const vatAmount = 10;
+
+  const { totalPrice } = usePrice({ cartItems });
+
+  const { isLoggedIn } = useAuth();
+
+  const [isCheckedOut, setIsCheckedOut] = useState(false);
+
+  const finalTotalPrice =
+    isCheckedOut || cartItems.length === 0 ? 0 : totalPrice + vatAmount;
+
+  const shouldShowVAT = cartItems.length > 0;
 
   const resetCartAction = () => {
     dispatch(resetCart());
@@ -50,6 +63,7 @@ export const useCart = () => {
 
   const handleOrder = () => {
     toast.success(t("order_success"));
+    setIsCheckedOut(true);
     resetCartAction();
   };
 
@@ -71,5 +85,7 @@ export const useCart = () => {
     dispatch,
     handleCheckout,
     handleOrder,
+    finalTotalPrice,
+    shouldShowVAT,
   };
 };

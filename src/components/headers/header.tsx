@@ -12,18 +12,17 @@ import {
 } from "@headlessui/react";
 import {
   XMarkIcon,
-  MagnifyingGlassIcon,
   ShoppingCartIcon,
   UserIcon,
   Bars3Icon,
 } from "@heroicons/react/24/outline";
 import { FaSignOutAlt } from "react-icons/fa";
-import { useAuth } from "../../hooks/custom/useAuth";
+import { useAuth } from "../../hooks/useAuth";
 import { logout } from "../../redux/slice/authSlice";
 import { useTranslation } from "react-i18next";
 import { resetCart } from "../../redux/slice/cartSlice";
 import meubelHouse from "../../assets/png/MeubelHouse_Logo.png";
-import LanguageSwitcher from "../language-switcher";
+import LanguageSwitcher from "../switcher/language-switcher";
 import React from "react";
 import { toast } from "react-toastify";
 import { useCart } from "../../hooks/useCart";
@@ -31,6 +30,7 @@ import { useCart } from "../../hooks/useCart";
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, token, dispatch } = useAuth();
+
   const { quantity } = useCart();
   const { t } = useTranslation();
 
@@ -58,7 +58,7 @@ export default function Header() {
         </div>
 
         {/* Navigation Links */}
-        <PopoverGroup className="hidden lg:flex lg:gap-x-12 lg:ml-auto">
+        <PopoverGroup className="hidden lg:flex lg:gap-x-12 justify-center items-center">
           <Link
             to="/"
             className="font-poppins text-[16px] font-semibold mr-[45px] text-gray-900 hover:text-[#B88E2F] transition duration-300"
@@ -66,41 +66,37 @@ export default function Header() {
             {t("home")}
           </Link>
           <Popover className="relative">
-            <PopoverButton className="flex items-center gap-x-1 text-sm/6 font-semibold text-gray-900">
+            <PopoverButton className="flex items-center gap-x-2 text-[16px] font-semibold text-gray-900">
               <Link
-                className="font-poppins text-[16px] font-semibold mr-[45px] hover:text-[#B88E2F]"
-                to={"/Product"}
+                className="font-poppins text-[16px] font-semibold hover:text-[#B88E2F]"
+                to="/Product"
               >
                 {t("product")}
               </Link>
             </PopoverButton>
           </Popover>
-
           <Link
-            to={"/about"}
-            className="font-poppins text-[16px] font-semibold mr-[45px] text-gray-900 hover:text-[#B88E2F]"
-          >
-            {t("about")}
-          </Link>
-
-          <Link
-            to={"/contact"}
+            to="/contact"
             className="font-poppins text-[16px] font-semibold mr-[45px] text-gray-900 hover:text-[#B88E2F]"
           >
             {t("contact")}
           </Link>
         </PopoverGroup>
 
-        {/* Icons (Hidden in Mobile View) */}
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end space-x-4 ml-10">
+        {/* User & Cart Section */}
+        <div className="hidden lg:flex lg:flex-1 lg:justify-end space-x-8 ml-10 mr-10">
+          {/* Search Icon */}
+
           {token ? (
             <Popover className="relative">
-              <PopoverButton className="flex items-center text-sm font-semibold text-gray-900">
-                <span className="mr-2">{user?.username}</span>
-                <UserIcon className="h-7 w-7 block" />
+              <PopoverButton className="flex items-center gap-3 text-sm font-semibold text-gray-900">
+                <img
+                  src={user?.image}
+                  className="truncate max-w-[150px] rounded-full w-8 h-8"
+                />
+                {/* <UserIcon className="h-8 w-8" /> */}
               </PopoverButton>
 
-              {/* Dropdown menu for user */}
               <PopoverPanel className="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-lg p-2">
                 <div className="flex flex-col">
                   <button
@@ -115,19 +111,18 @@ export default function Header() {
             </Popover>
           ) : (
             <Link to="/Login" className="text-gray-900 hover:text-[#B88E2F]">
-              <UserIcon className="h-7 w-7 mr-11" />
+              <UserIcon className="h-8 w-8" />
             </Link>
           )}
-          <div className="text-gray-900 hover:text-[#B88E2F] flex items-center justify-center">
-            <MagnifyingGlassIcon className="h-7 w-7 mr-11" />
-          </div>
+
+          {/* Cart Icon */}
           <Link
-            to={"/Cart"}
-            className="relative flex items-center text-sm/6 font-semibold text-gray-900 hover:text-[#B88E2F]"
+            to="/Cart"
+            className="relative flex items-center text-sm font-semibold text-gray-900 hover:text-[#B88E2F]"
           >
-            <ShoppingCartIcon className="h-7 w-7 mr-11" />
+            <ShoppingCartIcon className="h-8 w-8" />
             {quantity > 0 && (
-              <span className="absolute top-[-8px] right-[25px] w-5 h-5 text-sm text-white bg-red-500 rounded-full flex items-center justify-center">
+              <span className="absolute top-[-5px] right-[-10px] w-6 h-6 text-xs text-white bg-red-500 rounded-full flex items-center justify-center">
                 {quantity}
               </span>
             )}
@@ -135,11 +130,11 @@ export default function Header() {
         </div>
 
         {/* Language Switcher */}
-        <div className="flex">
+        <div className="flex items-center">
           <LanguageSwitcher />
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Menu */}
         <div className="lg:hidden flex items-center gap-4">
           <button
             type="button"
@@ -151,7 +146,6 @@ export default function Header() {
         </div>
       </nav>
 
-      {/* Mobile Menu Dialog */}
       <Dialog
         open={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
@@ -194,7 +188,6 @@ export default function Header() {
                   </DisclosureButton>
                 </Disclosure>
 
-                {/* Hiển thị giỏ hàng nếu người dùng đã đăng nhập */}
                 {user ? (
                   <Disclosure>
                     <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
@@ -219,7 +212,7 @@ export default function Header() {
                   </DisclosureButton>
                 </Disclosure>
 
-                <Disclosure>
+                {/* <Disclosure>
                   <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
                     <Link
                       to="/About"
@@ -228,10 +221,9 @@ export default function Header() {
                       {t("about")}
                     </Link>
                   </DisclosureButton>
-                </Disclosure>
+                </Disclosure> */}
               </div>
 
-              {/* Phần tên người dùng và nút đăng xuất đặt ở dưới */}
               {user ? (
                 <div className="mt-auto py-6">
                   <Disclosure>

@@ -1,16 +1,18 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { toast } from "react-toastify";
 import { addToCart } from "../redux/slice/cartSlice";
-import { useAuth } from "./custom/useAuth";
+import { useAuth } from "./useAuth";
 import { useLink } from "./useLink";
 import { useTranslation } from "react-i18next";
 import { AddCartButtonProps } from "../types/button";
 import { CartProduct } from "../types/cart";
+import { fetchProducts } from "../api/productApi";
+import { useEffect, useState } from "react";
+import { Product } from "../types/product";
 
-const useProduct = ({ product }: AddCartButtonProps) => {
-  const { dispatch } = useAuth();
+export const useProduct = ({ product }: AddCartButtonProps) => {
+  const { dispatch, isLoggedIn } = useAuth();
   const { navigate } = useLink();
-  const { isLoggedIn } = useAuth();
   const { t } = useTranslation();
 
   const handleAddToCart = () => {
@@ -29,7 +31,7 @@ const useProduct = ({ product }: AddCartButtonProps) => {
       brand: product.brand,
       stock: product.stock,
       rating: product.rating,
-      tags: Array.isArray(product.tags) ? product.tags : [product.tags],
+      tags: Array.isArray(product.tags) ? product.tags : [],
       availabilityStatus: product.availabilityStatus,
       shippingInformation: product.shippingInformation,
       reviews: product.reviews,
@@ -66,4 +68,25 @@ const useProduct = ({ product }: AddCartButtonProps) => {
   };
 };
 
-export default useProduct;
+export function useFetchProducts() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const loadProducts = async () => {
+      try {
+        const fetchedProducts = await fetchProducts();
+        setProducts(fetchedProducts.products);
+        setLoading(false);
+      } catch (err) {
+        setError("Failed to load products");
+        setLoading(false);
+      }
+    };
+
+    loadProducts();
+  }, []);
+
+  return { products, loading, error };
+}

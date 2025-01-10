@@ -1,14 +1,12 @@
 import React from "react";
 import ProductOverView from "../../components/product-detail/product-over-view";
-import ProductDetailLink from "../../components/product-detail/link";
-import Header from "../../components/headers/header";
-import Review from "../../components/product-detail/review";
-import RelatedProduct from "../../components/product-detail/related-product";
+import ProductDetailLink from "../../components/nav-link/link";
+import Review from "../../components/review/review";
+import RelatedProduct from "../../components/related-product/related-product";
 
 const ProductDetail = () => {
   return (
     <div>
-      <Header />
       <ProductDetailLink />
       <ProductOverView />
       <Review />

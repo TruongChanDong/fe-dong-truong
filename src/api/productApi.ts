@@ -25,7 +25,6 @@ export const fetchProduct = async (id: string) => {
     const data = await response.json();
     return data;
   } catch (error: any) {
-    console.error("Error fetching product:", error.message);
     throw new Error(error.message || "Failed to fetch product");
   }
 };
@@ -42,7 +41,6 @@ export const addProduct = async (productData: any) => {
         },
       }
     );
-    console.log("Add product successs", response.data);
     return response.data;
   } catch (error: any) {
     console.error("Error add product: ", error.message);
@@ -61,7 +59,6 @@ export const editProduct = async (id: string, updateData: object) => {
         },
       }
     );
-    console.log("Edit product successfully", response.data);
     return response.data;
   } catch (error: any) {
     console.error("Error eidt product: ", error.message);
@@ -76,7 +73,6 @@ export const deleteProduct = async (id: number) => {
         Authorization: `Bearer: ${token}`,
       },
     });
-    console.log("Delete product successfully", response.data);
     return response.data;
   } catch (error: any) {
     console.error("Error delete product: ", error.message);
@@ -92,7 +88,6 @@ export const searchProduct = async (query: string) => {
         Authorization: `Bearer: ${token}`,
       },
     });
-    console.log("Search product successfully", response.data);
     return response.data;
   } catch (error: any) {
     console.error("Error search product: ", error.message);

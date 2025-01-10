@@ -99,6 +99,7 @@
   "working_time": "Working Time",
   "subject": "Subject",
   "input_message": "Message",
+
   "feature": {
     "high_quality": "High Quality",
     "high_quality_desc": "Crafted from top materials",
@@ -114,7 +115,10 @@
     "showing_results": "Showing {{start}}-{{end}} of {{total}} results",
     "show": "Show",
     "sort_by": "Sort by",
-    "default": "Default"
+    "default": "Default",
+    "price_asc": "Price: Low to High",
+    "price_desc": "Price: High to Low",
+    "rating": "Rating"
   },
   "footer": {
     "companyName": "Funiro.",

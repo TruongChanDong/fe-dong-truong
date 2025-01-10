@@ -1,9 +1,18 @@
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "./custom/useAuth";
+import { useAuth } from "./useAuth";
+import { useEffect } from "react";
 
 export const useLink = () => {
   const navigate = useNavigate();
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, token } = useAuth();
+
+  const Login = () => {
+    useEffect(() => {
+      if (token) {
+        navigate("/");
+      }
+    }, []);
+  };
 
   const handleCheckout = () => {
     if (!isLoggedIn) {
@@ -17,5 +26,6 @@ export const useLink = () => {
   return {
     navigate,
     handleCheckout,
+    Login,
   };
 };

@@ -1,14 +1,12 @@
 import React from "react";
 import Banner from "../../components/banner/banner";
-import FeaturedProducts from "../../components/feature-product";
-import Slider from "../../components/slider";
-import Share from "../../components/share";
-import Header from "../../components/headers/header";
+import FeaturedProducts from "../../components/feature-product/feature-product";
+import Slider from "../../components/slider/slider";
+import Share from "../../components/share-product/share";
 
 const Home = () => {
   return (
     <div>
-      <Header />
       <Banner />
       <FeaturedProducts />
       <Slider />
