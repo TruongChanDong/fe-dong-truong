@@ -1,12 +1,15 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../redux/store";
 import { resetCart, updateQuantity } from "../redux/slice/cartSlice";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLink } from "./useLink";
 import { useAuth } from "./useAuth";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import usePrice from "./usePrice";
+import { Product } from "../types/product";
+import { getCartItems } from "../api/cartApi";
 
 export const useCart = () => {
   const { t } = useTranslation();

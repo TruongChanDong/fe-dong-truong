@@ -1,5 +1,5 @@
 import { toast } from "react-toastify";
-import { useTranslation } from "react-i18next"; // Thêm hook useTranslation
+import { useTranslation } from "react-i18next";
 import { useAuth } from "./useAuth";
 import { AddCartButtonProps } from "../types/button";
 import { useProduct } from "./useProduct";

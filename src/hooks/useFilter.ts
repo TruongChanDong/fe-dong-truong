@@ -1,50 +1,18 @@
-// import { useMemo } from "react";
-// import { UseFilterProps } from "../types/filter";
-// import { useFetchProducts } from "./useProduct";
-// import usePage from "./usePage"; // Import usePage hook
+import { useState } from "react";
 
-// export const useFilter = ({
-//   product,
-//   itemsPerPage,
-//   sortBy,
-//   start,
-//   end,
-//   total,
-//   onItemsPerPageChange,
-//   onSortByChange,
-// }: UseFilterProps) => {
-//   const { products } = useFetchProducts();
+const useFilter = () => {
+  const [itemsPerPage, setItemsPerPage] = useState(16);
+  const [sortBy, setSortBy] = useState("default");
 
-//   // Sắp xếp sản phẩm
-//   const sortedProducts = useMemo(() => {
-//     if (sortBy === "price-asc") {
-//       return [...products].sort((a, b) => a.price - b.price);
-//     } else if (sortBy === "price-desc") {
-//       return [...products].sort((a, b) => b.price - a.price);
-//     } else if (sortBy === "rating") {
-//       return [...products].sort((a, b) => b.rating - a.rating);
-//     }
-//     return products;
-//   }, [products, sortBy]);
+  const handleItemsPerPageChange = (value: number) => {
+    setItemsPerPage(value);
+  };
 
-//   const { currentProduct, totalPages, currentPage, handlePageChange } = usePage(
-//     {
-//       products: sortedProducts,
-//       currentPage: 1,
-//       productsPerPage: itemsPerPage,
-//     }
-//   );
+  const handleSortByChange = (value: string) => {
+    setSortBy(value);
+  };
 
-//   return {
-//     currentProduct,
-//     totalPages,
-//     currentPage,
-//     handlePageChange,
-//     product,
-//     start,
-//     end,
-//     total,
-//     onItemsPerPageChange,
-//     onSortByChange,
-//   };
-// };
+  return { itemsPerPage, sortBy, handleItemsPerPageChange, handleSortByChange };
+};
+
+export default useFilter;

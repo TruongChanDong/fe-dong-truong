@@ -26,13 +26,30 @@ import LanguageSwitcher from "../switcher/language-switcher";
 import React from "react";
 import { toast } from "react-toastify";
 import { useCart } from "../../hooks/useCart";
+import { HeartIcon } from "@heroicons/react/24/outline";
+import DialogPopup from "../dialog/dialog";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
+// import { Input } from "antd";
+// import { SearchOutlined } from "@ant-design/icons";
+// import useSearch from "../../hooks/useSearch";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, token, dispatch } = useAuth();
+  const likeCount = useSelector((state: RootState) => state.product.likeCount);
+
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   const { quantity } = useCart();
   const { t } = useTranslation();
+  const openPopup = () => {
+    setIsPopupOpen(true);
+  };
+
+  const closePopup = () => {
+    setIsPopupOpen(false);
+  };
 
   const handleLogout = () => {
     toast.success(t("logout_succesful"));
@@ -86,6 +103,15 @@ export default function Header() {
         {/* User & Cart Section */}
         <div className="hidden lg:flex lg:flex-1 lg:justify-end space-x-8 ml-10 mr-10">
           {/* Search Icon */}
+          {/* <Input
+            placeholder={t("search_placeholder")}
+            allowClear
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onPressEnter={handleSearch}
+            suffix={<SearchOutlined />}
+            className="hidden lg:flex w-[250px] lg:w-[300px]"
+          /> */}
 
           {token ? (
             <Popover className="relative">
@@ -127,6 +153,29 @@ export default function Header() {
               </span>
             )}
           </Link>
+
+          <div>
+            {/* Biểu tượng trái tim */}
+            <button
+              onClick={openPopup} // Khi bấm vào trái tim sẽ mở popup
+              className="relative flex items-center text-sm font-semibold text-gray-900 hover:text-[#B88E2F]"
+            >
+              <HeartIcon className="h-8 w-8" />
+              {likeCount > 0 && (
+                <span className="absolute top-[-5px] right-[-10px] w-6 h-6 text-xs text-white bg-red-500 rounded-full flex items-center justify-center">
+                  {likeCount}
+                </span>
+              )}
+            </button>
+
+            {/* Popup cửa sổ */}
+            <DialogPopup
+              open={isPopupOpen}
+              onClose={closePopup}
+              title="Favorite Items"
+              buttonText="Continue Shopping"
+            />
+          </div>
         </div>
 
         {/* Language Switcher */}

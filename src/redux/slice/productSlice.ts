@@ -7,6 +7,9 @@ const initialState: ProductState = {
   products: [],
   loading: false,
   error: null,
+  likeCount: 0,
+  isLiked: false,
+  likedProducts: [],
 };
 
 export const fetchProducts = createAsyncThunk(
@@ -26,7 +29,35 @@ export const fetchProducts = createAsyncThunk(
 const productSlice = createSlice({
   name: "product",
   initialState,
-  reducers: {},
+  reducers: {
+    toggleLike: (state, action) => {
+      const productId = action.payload;
+
+      if (state.likedProducts.includes(productId)) {
+        state.likedProducts = state.likedProducts.filter(
+          (id) => id !== productId
+        );
+        state.likeCount -= 1;
+      } else {
+        state.likedProducts.push(productId);
+        state.likeCount += 1;
+      }
+    },
+    incrementLike: (state, action: PayloadAction<string>) => {
+      const productId = action.payload;
+      const isLiked = state.likedProducts.includes(productId);
+
+      if (isLiked) {
+        state.likedProducts = state.likedProducts.filter(
+          (id) => id !== productId
+        );
+        state.likeCount -= 1;
+      } else {
+        state.likedProducts.push(productId);
+        state.likeCount += 1;
+      }
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchProducts.pending, (state) => {
@@ -46,4 +77,5 @@ const productSlice = createSlice({
   },
 });
 
+export const { incrementLike, toggleLike } = productSlice.actions;
 export default productSlice.reducer;

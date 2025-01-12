@@ -9,9 +9,7 @@ const usePrice = ({ cartItems }: UsePriceProps) => {
     );
   }, [cartItems]);
 
-  const totalPrice = useMemo(() => {
-    return subtotal;
-  }, [subtotal]);
+  const totalPrice = subtotal;
 
   return { subtotal, totalPrice };
 };

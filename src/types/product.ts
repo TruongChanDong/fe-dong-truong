@@ -12,6 +12,8 @@ export interface Product {
   availabilityStatus: string;
   shippingInformation: string;
   images: string[];
+  isLiked: boolean;
+  likeCount: number;
   reviews: {
     reviewerName: string;
     date: string;
@@ -29,6 +31,9 @@ export interface ProductState {
   products: Product[];
   loading: boolean;
   error: string | null;
+  likeCount: number;
+  isLiked: boolean;
+  likedProducts: string[];
 }
 
 export interface CardProductProps {

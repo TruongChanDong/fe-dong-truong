@@ -1,5 +1,6 @@
 import { useDispatch, useSelector, TypedUseSelectorHook } from "react-redux";
 import { AppDispatch, RootState } from "../redux/store";
+import { useMemo } from "react";
 
 export const useAppDispatch = () => useDispatch<AppDispatch>();
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
@@ -12,7 +13,9 @@ export const useAuth = () => {
   const error = useSelector((state: RootState) => state.auth.error);
   const loading = useSelector((state: RootState) => state.auth.loading);
 
-  const isLoggedIn = !!token;
+  const isLoggedIn = useMemo(() => {
+    return !!token;
+  }, [token]);
 
   return {
     dispatch,

@@ -1,11 +1,38 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { HeartIcon, ShareIcon } from "@heroicons/react/24/outline";
 import { CardProductProps } from "../../types/product";
 import Button from "../elements/buttons/button";
 import { useProduct } from "../../hooks/useProduct";
+import { toggleLike } from "../../redux/slice/productSlice";
+import { useAuth } from "../../hooks/useAuth";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 const CardProduct = ({ product }: CardProductProps) => {
-  const { onAddToCart, handleClick } = useProduct({ product });
+  const { dispatch } = useAuth();
+
+  const likedProducts = useSelector(
+    (state: RootState) => state.product.likedProducts
+  );
+
+  const [likeStatus, setLikeStatus] = useState<boolean>(
+    likedProducts.includes(product.id)
+  );
+
+  const { onAddToCart, handleClick, handleLikeProduct } = useProduct({
+    product,
+  });
+
+  useEffect(() => {
+    setLikeStatus(likedProducts.includes(product.id));
+  }, [likedProducts, product.id]);
+
+  const handleLikeClick = (productId: string) => {
+    const newStatus = !likeStatus;
+    setLikeStatus(newStatus);
+    dispatch(toggleLike(productId));
+    handleLikeProduct(productId);
+  };
 
   return (
     <div
@@ -65,20 +92,17 @@ const CardProduct = ({ product }: CardProductProps) => {
         {/* Like and Share */}
         <div className="mt-3 flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
           <button
-            aria-label="Like Product"
-            className="bg-transparent text-white text-sm sm:text-base font-medium py-2 px-4 rounded-full flex items-center space-x-2"
-            onClick={(e) => e.stopPropagation()}
+            onClick={() => handleLikeClick(product.id)}
+            className={`relative flex items-center text-sm font-semibold transition-all duration-300 ${
+              likeStatus ? "text-red-500 transform scale-100" : "text-white"
+            } `}
           >
-            <HeartIcon className="h-5 w-5" />
-            <span>Like</span>
-          </button>
-          <button
-            aria-label="Share Product"
-            className="bg-transparent text-white text-sm sm:text-base font-medium py-2 px-4 rounded-full flex items-center space-x-2"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <ShareIcon className="h-5 w-5" />
-            <span>Share</span>
+            <HeartIcon
+              className={`h-6 w-6 transition-all duration-300 ${
+                likeStatus ? "fill-current text-red-500 scale-100" : ""
+              }`}
+            />
+            <span className="ml-2">{likeStatus ? "Liked" : "Like"}</span>{" "}
           </button>
         </div>
 

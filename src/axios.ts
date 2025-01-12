@@ -34,7 +34,6 @@ userApi.axiosJWT.interceptors.request.use(
     if (decoded && decoded.exp && decoded.exp < currentTime.getTime() / 1000) {
       try {
         const data = await userApi.refreshToken();
-        console.log("data", data);
         if (data?.access_token) {
           config.headers["token"] = `Bearer ${data.access_token}`;
         }

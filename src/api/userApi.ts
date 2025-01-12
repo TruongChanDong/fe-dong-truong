@@ -81,7 +81,6 @@ export const loginUser = async (credentials: {
       credentials
     );
     const token = response.data.accessToken;
-    console.log("TOken", token);
     localStorage.setItem("authToken", token);
     return response.data;
   } catch (error) {

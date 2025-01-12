@@ -1,4 +1,3 @@
-
 export interface UseFilterProps {
   start: number;
   end: number;
