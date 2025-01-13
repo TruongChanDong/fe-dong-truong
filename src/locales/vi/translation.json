@@ -19,6 +19,8 @@
   "dashboard": "Bảng điều khiển - Quản lý Sản Phẩm",
   "add_poduct": "Thêm sản phẩm",
   "delete_product": "Xóa sản phẩm",
+  "delete_product_success": "Xoá sản phẩm thành công",
+
   "edit_product": "Sửa sản phẩm",
   "id": "Mã ID",
   "name": "Tên",
@@ -98,6 +100,8 @@
   "title_contact": "Liên hệ với chúng tôi",
   "desc_contact": "Để biết thêm thông tin về sản phẩm và dịch vụ của chúng tôi, vui lòng gửi email cho chúng tôi. Nhân viên của chúng tôi luôn sẵn sàng hỗ trợ bạn. Đừng ngần ngại!",
   "working_time": "Thời gian làm việc",
+  "favorite-items": "Sản phẩm yêu thích",
+  "continue-shopping": "Tiếp tục mua sắm",
 
   "subject": "Chủ đề",
   "input_message": "Tin nhắn",

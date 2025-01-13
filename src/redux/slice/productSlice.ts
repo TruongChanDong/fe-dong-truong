@@ -10,6 +10,7 @@ const initialState: ProductState = {
   likeCount: 0,
   isLiked: false,
   likedProducts: [],
+  likedProductIds: [], // Thêm mảng để lưu ID
 };
 
 export const fetchProducts = createAsyncThunk(
@@ -30,34 +31,48 @@ const productSlice = createSlice({
   name: "product",
   initialState,
   reducers: {
-    toggleLike: (state, action) => {
-      const productId = action.payload;
+    toggleLike: (state, action: PayloadAction<Product>) => {
+      const product = action.payload;
 
-      if (state.likedProducts.includes(productId)) {
+      if (state.likedProducts.some((p) => p.id === product.id)) {
         state.likedProducts = state.likedProducts.filter(
-          (id) => id !== productId
+          (p) => p.id !== product.id
         );
-        state.likeCount -= 1;
+        state.likedProductIds = state.likedProductIds.filter(
+          (id) => id !== product.id
+        );
+        state.likeCount = state.likedProducts.length;
       } else {
-        state.likedProducts.push(productId);
-        state.likeCount += 1;
+        state.likedProducts.push(product);
+        state.likedProductIds.push(product.id);
+        state.likeCount = state.likedProducts.length;
       }
     },
-    incrementLike: (state, action: PayloadAction<string>) => {
-      const productId = action.payload;
-      const isLiked = state.likedProducts.includes(productId);
+
+    incrementLike: (state, action: PayloadAction<Product>) => {
+      const product = action.payload;
+      const isLiked = state.likedProductIds.includes(product.id);
 
       if (isLiked) {
         state.likedProducts = state.likedProducts.filter(
-          (id) => id !== productId
+          (p) => p.id !== product.id
         );
-        state.likeCount -= 1;
+        state.likedProductIds = state.likedProductIds.filter(
+          (id) => id !== product.id
+        );
       } else {
-        state.likedProducts.push(productId);
-        state.likeCount += 1;
+        const productExists = state.likedProducts.some(
+          (p) => p.id === product.id
+        );
+        if (!productExists) {
+          state.likedProducts.push(product);
+          state.likedProductIds.push(product.id);
+        }
       }
+      state.likeCount = state.likedProducts.length;
     },
   },
+
   extraReducers: (builder) => {
     builder
       .addCase(fetchProducts.pending, (state) => {

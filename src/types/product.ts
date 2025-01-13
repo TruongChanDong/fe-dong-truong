@@ -33,7 +33,8 @@ export interface ProductState {
   error: string | null;
   likeCount: number;
   isLiked: boolean;
-  likedProducts: string[];
+  likedProducts: Product[];
+  likedProductIds: string[];
 }
 
 export interface CardProductProps {

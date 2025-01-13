@@ -19,6 +19,8 @@
   "dashboard": "Dashboard - Product Management",
   "add_product": "Add Product",
   "delete_product": "Delete Product",
+  "delete_product_success": "Delete Product Successful",
+
   "edit_product": "Edit Product",
   "id": "ID",
   "name": "Name",
@@ -99,6 +101,8 @@
   "working_time": "Working Time",
   "subject": "Subject",
   "input_message": "Message",
+  "favorite-items": "Favorite Items",
+  "continue-shopping": "Continue Shopping",
 
   "feature": {
     "high_quality": "High Quality",

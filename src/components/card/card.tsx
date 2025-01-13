@@ -3,20 +3,20 @@ import { HeartIcon, ShareIcon } from "@heroicons/react/24/outline";
 import { CardProductProps } from "../../types/product";
 import Button from "../elements/buttons/button";
 import { useProduct } from "../../hooks/useProduct";
-import { toggleLike } from "../../redux/slice/productSlice";
-import { useAuth } from "../../hooks/useAuth";
+// import { toggleLike } from "../../redux/slice/productSlice";
+// import { useAuth } from "../../hooks/useAuth";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 
 const CardProduct = ({ product }: CardProductProps) => {
-  const { dispatch } = useAuth();
+  // const { dispatch } = useAuth();
 
-  const likedProducts = useSelector(
-    (state: RootState) => state.product.likedProducts
+  const likedProductIds = useSelector(
+    (state: RootState) => state.product.likedProductIds
   );
 
   const [likeStatus, setLikeStatus] = useState<boolean>(
-    likedProducts.includes(product.id)
+    likedProductIds.includes(product.id)
   );
 
   const { onAddToCart, handleClick, handleLikeProduct } = useProduct({
@@ -24,14 +24,11 @@ const CardProduct = ({ product }: CardProductProps) => {
   });
 
   useEffect(() => {
-    setLikeStatus(likedProducts.includes(product.id));
-  }, [likedProducts, product.id]);
+    setLikeStatus(likedProductIds.includes(product.id));
+  }, [likedProductIds, product.id]);
 
-  const handleLikeClick = (productId: string) => {
-    const newStatus = !likeStatus;
-    setLikeStatus(newStatus);
-    dispatch(toggleLike(productId));
-    handleLikeProduct(productId);
+  const handleLikeClick = () => {
+    handleLikeProduct();
   };
 
   return (
@@ -92,7 +89,7 @@ const CardProduct = ({ product }: CardProductProps) => {
         {/* Like and Share */}
         <div className="mt-3 flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
           <button
-            onClick={() => handleLikeClick(product.id)}
+            onClick={() => handleLikeClick()}
             className={`relative flex items-center text-sm font-semibold transition-all duration-300 ${
               likeStatus ? "text-red-500 transform scale-100" : "text-white"
             } `}

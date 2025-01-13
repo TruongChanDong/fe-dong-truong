@@ -10,31 +10,27 @@ import { fetchProducts } from "../api/productApi";
 import { useEffect, useState } from "react";
 import { Product } from "../types/product";
 import { useSelector } from "react-redux";
-import { incrementLike, toggleLike } from "../redux/slice/productSlice";
+import { incrementLike } from "../redux/slice/productSlice";
 import { RootState } from "../redux/store";
 
 export const useProduct = ({ product }: AddCartButtonProps) => {
-  const [likedProducts, setLikedProducts] = useState<string[]>([]);
-  const [likeStatus, setLikeStatus] = useState<{ [key: string]: boolean }>({});
   const likeCount = useSelector((state: RootState) => state.product.likeCount);
 
   const { dispatch, isLoggedIn } = useAuth();
   const { navigate } = useLink();
   const { t } = useTranslation();
 
-  const handleLikeProduct = (productId: string) => {
-    setLikedProducts((prev) => {
-      if (prev.includes(productId)) {
-        return prev.filter((id) => id !== productId);
-      } else {
-        return [...prev, productId];
-      }
-    });
-
-    if (!likedProducts.includes(productId)) {
-      dispatch(incrementLike(productId));
+  const handleLikeProduct = () => {
+    if (!product) {
+      console.error("Product is null or undefined.");
+      return;
     }
-    dispatch(toggleLike(productId));
+    if (!isLoggedIn) {
+      navigate("/Login");
+      return;
+    }
+
+    dispatch(incrementLike(product));
   };
 
   const handleAddToCart = () => {
@@ -88,7 +84,7 @@ export const useProduct = ({ product }: AddCartButtonProps) => {
     onAddToCart,
     handleClick,
     handleLikeProduct,
-    likeStatus,
+    // likeStatus,
     likeCount,
   };
 };

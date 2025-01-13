@@ -172,8 +172,8 @@ export default function Header() {
             <DialogPopup
               open={isPopupOpen}
               onClose={closePopup}
-              title="Favorite Items"
-              buttonText="Continue Shopping"
+              title={t("favorite-items")}
+              buttonText={t("continue-shopping")}
             />
           </div>
         </div>
@@ -249,6 +249,16 @@ export default function Header() {
                     </DisclosureButton>
                   </Disclosure>
                 ) : null}
+                <Disclosure>
+                  <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
+                    <Link
+                      to="/Contact"
+                      className="font-poppins text-[16px] font-medium hover:text-[#B88E2F]"
+                    >
+                      {t("favorite-items")}
+                    </Link>
+                  </DisclosureButton>
+                </Disclosure>
 
                 <Disclosure>
                   <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
