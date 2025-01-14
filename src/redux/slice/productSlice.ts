@@ -55,8 +55,11 @@ const productSlice = createSlice({
       }
       state.likeCount = state.likedProducts.length;
     },
+    clear() {
+      return initialState;
+    },
   },
 });
 
-export const { incrementLike, toggleLike } = productSlice.actions;
+export const { incrementLike, toggleLike, clear } = productSlice.actions;
 export default productSlice.reducer;

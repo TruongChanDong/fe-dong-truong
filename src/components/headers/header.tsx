@@ -30,6 +30,7 @@ import { HeartIcon } from "@heroicons/react/24/outline";
 import DialogPopup from "../dialog/dialog";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
+import { clear } from "../../redux/slice/productSlice";
 // import { Input } from "antd";
 // import { SearchOutlined } from "@ant-design/icons";
 // import useSearch from "../../hooks/useSearch";
@@ -37,6 +38,7 @@ import { RootState } from "../../redux/store";
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, token, dispatch } = useAuth();
+
   const likeCount = useSelector((state: RootState) => state.product.likeCount);
 
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -56,6 +58,7 @@ export default function Header() {
     toast.success(t("logout_succesful"));
     dispatch(logout());
     dispatch(resetCart());
+    dispatch(clear());
   };
 
   return (

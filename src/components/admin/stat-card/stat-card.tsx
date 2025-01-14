@@ -1,10 +1,10 @@
 import React from "react";
-import { FaHome, FaUser, FaBox, FaChartLine } from "react-icons/fa";
+import { FaUser, FaBox, FaChartLine } from "react-icons/fa";
 
 const StatCard = () => {
   return (
     <div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Stats Cards */}
         <div className="p-4 bg-white shadow rounded flex items-center">
           <FaUser className="text-blue-500 text-3xl mr-4" />
@@ -25,13 +25,6 @@ const StatCard = () => {
           <div>
             <h3 className="text-lg font-semibold">Sales</h3>
             <p className="text-gray-600">$12,345</p>
-          </div>
-        </div>
-        <div className="p-4 bg-white shadow rounded flex items-center">
-          <FaHome className="text-purple-500 text-3xl mr-4" />
-          <div>
-            <h3 className="text-lg font-semibold">Visits</h3>
-            <p className="text-gray-600">89,123</p>
           </div>
         </div>
       </div>

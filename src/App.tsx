@@ -1,4 +1,8 @@
-import { BrowserRouter as Router, useRoutes } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  useRoutes,
+  useLocation,
+} from "react-router-dom";
 import Footer from "./components/footer/footer";
 import React from "react";
 import { ToastContainer } from "react-toastify";
@@ -13,12 +17,23 @@ function AppRoutes() {
 function App() {
   return (
     <Router>
+      <AppWithHeader />
+    </Router>
+  );
+}
+
+function AppWithHeader() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith("/Admin");
+
+  return (
+    <>
       <ScrollToTop />
       <ToastContainer position="top-right" autoClose={2000} />
-      <Header />
+      {!isAdminRoute && <Header />} {/* Conditionally render Header */}
       <AppRoutes />
-      <Footer />
-    </Router>
+      {!isAdminRoute && <Footer />}
+    </>
   );
 }
 

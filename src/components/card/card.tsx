@@ -3,11 +3,15 @@ import { HeartIcon } from "@heroicons/react/24/outline";
 import { CardProductProps } from "../../types/product";
 import Button from "../elements/buttons/button";
 import { useProduct } from "../../hooks/useProduct";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { Link } from "react-router-dom";
+import { useAuth } from "../../hooks/useAuth";
+import { clear } from "../../redux/slice/productSlice";
 
 const CardProduct = ({ product }: CardProductProps) => {
+  const { isLoggedIn } = useAuth();
+  const dispatch = useDispatch();
   const likedProductIds = useSelector(
     (state: RootState) => state.product.likedProductIds
   );
@@ -21,8 +25,13 @@ const CardProduct = ({ product }: CardProductProps) => {
   });
 
   useEffect(() => {
-    setLikeStatus(likedProductIds.includes(product.id));
-  }, [likedProductIds, product.id]);
+    if (!isLoggedIn) {
+      setLikeStatus(false);
+      dispatch(clear());
+    } else {
+      setLikeStatus(likedProductIds.includes(product.id));
+    }
+  }, [likedProductIds, product.id, isLoggedIn, dispatch]);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();

@@ -30,7 +30,6 @@ export const useProduct = ({ product }: AddCartButtonProps) => {
       navigate("/Login");
       return;
     }
-
     dispatch(incrementLike(product));
   };
 

@@ -8,9 +8,10 @@ import PrivateRoute from "./private-route";
 import React from "react";
 import CheckOut from "../pages/checkout";
 import Contact from "../pages/contact";
-import Dashboard from "../pages/admin";
 import Cart from "../pages/cart";
 import Favorite from "../pages/favorite";
+import Admin from "../pages/admin";
+import Dashboard from "../pages/dashboard";
 
 const routes: RouteObject[] = [
   { path: "/", element: <Home /> },
@@ -26,11 +27,11 @@ const routes: RouteObject[] = [
     path: "/admin",
     element: (
       <PrivateRoute>
-        <Dashboard />
+        <Admin />
       </PrivateRoute>
     ),
     children: [
-      { path: "", element: "Welcome to admin dashboard" },
+      { path: "", element: <Dashboard /> },
       { path: "users", element: "User Management" },
       { path: "products", element: "Product Management" },
       { path: "analytics", element: "Analytics Management" },

@@ -1,7 +1,7 @@
 import React from "react";
 import MainContent from "../../components/admin/main-content/main-content";
 
-const Dashboard = () => {
+const Admin = () => {
   return (
     <div>
       <MainContent />
@@ -9,4 +9,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default Admin;
