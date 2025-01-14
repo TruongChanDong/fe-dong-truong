@@ -1,6 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
-import axios from "axios";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { Product, ProductState } from "../../types/product";
 
 const initialState: ProductState = {
@@ -10,22 +8,8 @@ const initialState: ProductState = {
   likeCount: 0,
   isLiked: false,
   likedProducts: [],
-  likedProductIds: [], // Thêm mảng để lưu ID
+  likedProductIds: [],
 };
-
-export const fetchProducts = createAsyncThunk(
-  "products/fetchProducts",
-  async (_, { rejectWithValue }) => {
-    try {
-      const response = await axios.get(
-        "https://api.escuelajs.co/api/v1/products"
-      );
-      return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.message);
-    }
-  }
-);
 
 const productSlice = createSlice({
   name: "product",
@@ -71,24 +55,6 @@ const productSlice = createSlice({
       }
       state.likeCount = state.likedProducts.length;
     },
-  },
-
-  extraReducers: (builder) => {
-    builder
-      .addCase(fetchProducts.pending, (state) => {
-        state.loading = true;
-      })
-      .addCase(
-        fetchProducts.fulfilled,
-        (state, action: PayloadAction<Product[]>) => {
-          state.products = action.payload;
-          state.loading = false;
-        }
-      )
-      .addCase(fetchProducts.rejected, (state, action: PayloadAction<any>) => {
-        state.loading = false;
-        state.error = action.payload;
-      });
   },
 });
 

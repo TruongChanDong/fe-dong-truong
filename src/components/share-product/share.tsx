@@ -11,7 +11,7 @@ import Laptop from "../../assets/png/share/latop.png";
 
 const Share = () => {
   return (
-    <div>
+    <div className="overflow-x-hidden">
       <div className="font-poppins text-center mt-16">
         <span className="text-[#616161] font-semibold text-20px">
           Share your setup with

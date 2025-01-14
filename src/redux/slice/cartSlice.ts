@@ -10,18 +10,16 @@ const cartSlice = createSlice({
   name: "cart",
   initialState,
   reducers: {
-    addToCart(state, action: PayloadAction<Omit<CartItem, "quantity">>) {
+    addToCart(state, action: PayloadAction<CartItem>) {
       state.totalQuantity += 1;
       const existingItem = state.items.find(
         (item) => item.id === action.payload.id
       );
       if (existingItem) {
-        existingItem.quantity = Number(existingItem.quantity) + 1;
+        existingItem.quantity =
+          Number(existingItem.quantity) + action.payload.quantity;
       } else {
-        state.items.push({
-          ...action.payload,
-          quantity: 1,
-        });
+        state.items.push(action.payload);
       }
     },
     removeFromCart(state, action: PayloadAction<string>) {

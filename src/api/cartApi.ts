@@ -14,7 +14,7 @@ export const getCartItems = async (userId: number) => {
         Authorization: `Bearer ${token}`,
       },
     });
-    console.log("data", response.data);
+    console.log(response.data);
     return response.data;
   } catch (error) {
     console.error("Error fetching cart items", error);
@@ -42,7 +42,6 @@ export const addToCart = async (
       }
     );
 
-    console.log("Product added to cart", response.data);
     return response.data;
   } catch (error) {
     console.error("Error fetching cart item", error);
@@ -72,7 +71,6 @@ export const updateCartItem = async (
       }
     );
 
-    console.log("Cart updated", response.data);
     return response.data;
   } catch (error) {
     console.error("Error updating cart item", error);
@@ -96,7 +94,6 @@ export const removeFromCart = async (userId: number, productId: number) => {
       },
     });
 
-    console.log("Product removed from cart", response.data);
     return response.data;
   } catch (error) {
     console.error("Error removing product from cart", error);
@@ -116,11 +113,10 @@ export const clearCart = async (userId: number) => {
     const response = await axiosJWT.delete(`${API_BASE_URL}/cart/clear`, {
       data: { userId },
       headers: {
-        Authorization: `Bearer ${token}`, // Xác thực bằng token
+        Authorization: `Bearer ${token}`,
       },
     });
 
-    console.log("Cart cleared", response.data);
     return response.data;
   } catch (error) {
     console.error("Error clearing cart", error);

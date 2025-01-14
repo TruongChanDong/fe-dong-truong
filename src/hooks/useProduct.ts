@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { toast } from "react-toastify";
-import { addToCart } from "../redux/slice/cartSlice";
+import { addToCart, updateQuantity } from "../redux/slice/cartSlice";
 import { useAuth } from "./useAuth";
 import { useLink } from "./useLink";
 import { useTranslation } from "react-i18next";
@@ -15,6 +15,7 @@ import { RootState } from "../redux/store";
 
 export const useProduct = ({ product }: AddCartButtonProps) => {
   const likeCount = useSelector((state: RootState) => state.product.likeCount);
+  const cartItems = useSelector((state: RootState) => state.cart.items);
 
   const { dispatch, isLoggedIn } = useAuth();
   const { navigate } = useLink();
@@ -33,7 +34,7 @@ export const useProduct = ({ product }: AddCartButtonProps) => {
     dispatch(incrementLike(product));
   };
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (quantity = 1) => {
     if (!product) {
       console.error("Product is missing or invalid.");
       return;
@@ -42,49 +43,53 @@ export const useProduct = ({ product }: AddCartButtonProps) => {
       navigate("/Login");
       return;
     }
-    const cartProduct: CartProduct = {
-      id: product.id,
-      title: product.title,
-      price: product.price,
-      brand: product.brand,
-      stock: product.stock,
-      rating: product.rating,
-      tags: Array.isArray(product.tags) ? product.tags : [],
-      availabilityStatus: product.availabilityStatus,
-      shippingInformation: product.shippingInformation,
-      reviews: product.reviews,
-      image: product.images[0] || "https://via.placeholder.com/150",
-    };
 
-    dispatch(addToCart(cartProduct));
+    const existingItem = cartItems.find((item) => item.id === product.id);
+
+    if (existingItem) {
+      dispatch(
+        updateQuantity({
+          id: product.id,
+          quantity: quantity,
+        })
+      );
+    } else {
+      const cartProduct: CartProduct = {
+        id: product.id,
+        title: product.title,
+        price: product.price,
+        brand: product.brand,
+        stock: product.stock,
+        rating: product.rating,
+        tags: Array.isArray(product.tags) ? product.tags : [],
+        availabilityStatus: product.availabilityStatus,
+        shippingInformation: product.shippingInformation,
+        reviews: product.reviews,
+        image: product.images[0] || "https://via.placeholder.com/150",
+      };
+
+      dispatch(addToCart({ ...cartProduct, quantity }));
+    }
   };
 
-  const onAddToCart = () => {
+  const onAddToCart = (quantity = 1) => {
     if (!isLoggedIn) {
       toast.error(t("please_login"));
       return;
     }
 
     if (product) {
-      handleAddToCart();
+      handleAddToCart(quantity);
       toast.success(t("add_to_cart_success", { productName: product.title }));
     } else {
       toast.error(t("no_product_found"));
     }
   };
 
-  const handleClick = () => {
-    if (product && product.id) {
-      navigate(`/product/${product.id}`);
-    }
-  };
-
   return {
     handleAddToCart,
     onAddToCart,
-    handleClick,
     handleLikeProduct,
-    // likeStatus,
     likeCount,
   };
 };

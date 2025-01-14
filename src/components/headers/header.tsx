@@ -43,6 +43,7 @@ export default function Header() {
 
   const { quantity } = useCart();
   const { t } = useTranslation();
+
   const openPopup = () => {
     setIsPopupOpen(true);
   };
@@ -216,7 +217,10 @@ export default function Header() {
             <div className="-my-6 divide-y divide-gray-500/10 flex flex-col h-full justify-between">
               <div className="space-y-2 py-6">
                 <Disclosure>
-                  <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
+                  <DisclosureButton
+                    className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 
+                  font-semibold text-gray-900 hover:bg-gray-50"
+                  >
                     <Link
                       to="/"
                       className="font-poppins text-[16px] font-medium hover:text-[#B88E2F]"
@@ -227,7 +231,10 @@ export default function Header() {
                 </Disclosure>
 
                 <Disclosure>
-                  <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
+                  <DisclosureButton
+                    className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 
+                  text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                  >
                     <Link
                       to="/Product"
                       className="font-poppins text-[16px] font-medium hover:text-[#B88E2F]"
@@ -239,7 +246,10 @@ export default function Header() {
 
                 {user ? (
                   <Disclosure>
-                    <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
+                    <DisclosureButton
+                      className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 
+                    text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                    >
                       <Link
                         to="/Cart"
                         className="font-poppins text-[16px] font-medium hover:text-[#B88E2F]"
@@ -250,9 +260,12 @@ export default function Header() {
                   </Disclosure>
                 ) : null}
                 <Disclosure>
-                  <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
+                  <DisclosureButton
+                    className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5
+                   text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                  >
                     <Link
-                      to="/Contact"
+                      to="/favorite"
                       className="font-poppins text-[16px] font-medium hover:text-[#B88E2F]"
                     >
                       {t("favorite-items")}
@@ -261,7 +274,11 @@ export default function Header() {
                 </Disclosure>
 
                 <Disclosure>
-                  <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
+                  <DisclosureButton
+                    className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5
+                   text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     <Link
                       to="/Contact"
                       className="font-poppins text-[16px] font-medium hover:text-[#B88E2F]"
@@ -286,15 +303,28 @@ export default function Header() {
               {user ? (
                 <div className="mt-auto py-6">
                   <Disclosure>
-                    <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
-                      <span className="font-poppins text-[16px]">
-                        {user.username}
-                      </span>
+                    <DisclosureButton
+                      className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 
+                    text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                    >
+                      <div className="flex items-center gap-5">
+                        <span>
+                          <img
+                            src={user.image}
+                            alt="User Image"
+                            className="h-10 w-10"
+                          />
+                        </span>
+                        <span className="font-poppins text-[16px]">
+                          {user.username}
+                        </span>
+                      </div>
                     </DisclosureButton>
                   </Disclosure>
                   <Disclosure>
                     <DisclosureButton
-                      className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                      className="group flex w-full rounded-lg py-2 pl-3 pr-3.5 
+                      text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
                       onClick={handleLogout}
                     >
                       <span className="font-poppins text-[16px]">

@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import usePrice from "./usePrice";
 import { Product } from "../types/product";
 import { getCartItems } from "../api/cartApi";
+import { useForm } from "react-hook-form";
 
 export const useCart = () => {
   const { t } = useTranslation();
@@ -65,6 +66,10 @@ export const useCart = () => {
   };
 
   const handleOrder = () => {
+    if (!isLoggedIn) {
+      navigate("/Login");
+      return;
+    }
     toast.success(t("order_success"));
     setIsCheckedOut(true);
     resetCartAction();

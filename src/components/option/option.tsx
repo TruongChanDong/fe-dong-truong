@@ -87,6 +87,7 @@ const OptionPay = () => {
       {/* Place Order Button */}
       <div className="text-center mt-8">
         <Button
+          type="submit"
           onClick={handleOrder}
           className="w-auto h-auto pt-[12px] pb-[12px] pl-[55px] pr-[50px] 
           rounded-xl bg-transparent border border-black text-[20px] font-normal ml-5 hover:bg-primary hover:text-white transition-colors"

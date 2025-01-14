@@ -10,6 +10,7 @@ import CheckOut from "../pages/checkout";
 import Contact from "../pages/contact";
 import Dashboard from "../pages/admin";
 import Cart from "../pages/cart";
+import Favorite from "../pages/favorite";
 
 const routes: RouteObject[] = [
   { path: "/", element: <Home /> },
@@ -19,6 +20,7 @@ const routes: RouteObject[] = [
   { path: "/contact", element: <Contact /> },
   { path: "/product/:id", element: <ProductDetail /> },
   { path: "/cart", element: <Cart /> },
+  { path: "/favorite", element: <Favorite /> },
   { path: "/404", element: <NotFound /> },
   {
     path: "/admin",

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useProductDetails } from "../../hooks/useProductDetails";
@@ -6,7 +6,6 @@ import Counter from "../elements/counter/counter";
 import { FaFacebook, FaLinkedin, FaTwitter } from "react-icons/fa";
 import StarReview from "../star-review/star-review";
 import Button from "../elements/buttons/button";
-import { useCart } from "../../hooks/useCart";
 import ProductOverViewSkeleton from "../skeleton/product-detail-skeleton";
 import { useProduct } from "../../hooks/useProduct";
 import { Tag } from "antd";
@@ -16,7 +15,7 @@ const ProductOverView = () => {
   const { id } = useParams();
   const { productDetail, loading } = useProductDetails(id);
   const { onAddToCart } = useProduct({ product: productDetail });
-  const { cartItems } = useCart();
+  const [selectedQuantity, setSelectedQuantity] = useState(1);
 
   if (loading)
     return (
@@ -27,8 +26,9 @@ const ProductOverView = () => {
 
   if (!productDetail) return <div>{t("no_product_found")}</div>;
 
-  const cartItem = cartItems.find((item) => item.id === productDetail.id);
-  const quantityInCart = cartItem ? cartItem.quantity : 0;
+  const handleAddToCartWithQuantity = () => {
+    onAddToCart(selectedQuantity);
+  };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 px-5 sm:px-10 lg:px-[100px] py-[35px]">
@@ -68,9 +68,13 @@ const ProductOverView = () => {
 
         {/* Counter and Add to Cart */}
         <div className="flex flex-wrap items-center mt-8 gap-4">
-          <Counter productId={productDetail.id} quantity={quantityInCart} />
+          <Counter
+            productId={productDetail.id}
+            initialValue={1}
+            onChange={setSelectedQuantity}
+          />
           <Button
-            onClick={onAddToCart}
+            onClick={handleAddToCartWithQuantity}
             className="py-3 px-6 border border-black rounded-lg text-lg"
           >
             {t("add_to_cart")}
