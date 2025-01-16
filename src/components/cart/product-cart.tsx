@@ -8,6 +8,7 @@ import { useCart } from "../../hooks/useCart";
 import { useCounter } from "../../hooks/useCounter";
 import usePrice from "../../hooks/usePrice";
 import Button from "../elements/buttons/button";
+import { Link } from "react-router-dom";
 
 const ProductCart = () => {
   const { dispatch } = useAuth();
@@ -40,17 +41,21 @@ const ProductCart = () => {
             >
               {/* Product */}
               <div className="flex items-center space-x-4 overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-16 h-16 rounded-lg object-cover"
-                />
-                <h3
-                  className="text-[16px] font-bold text-gray-900 truncate"
-                  title={item.title}
-                >
-                  {item.title}
-                </h3>
+                <Link to={`/product/${item.id}`}>
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-16 h-16 rounded-lg object-contain"
+                  />
+                </Link>
+                <Link to={`/product/${item.id}`}>
+                  <h3
+                    className="text-[10px] font-bold text-gray-900 truncate"
+                    title={item.title}
+                  >
+                    {item.title}
+                  </h3>
+                </Link>
               </div>
 
               {/* Price, Quantity, and Total */}

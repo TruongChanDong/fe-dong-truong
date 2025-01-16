@@ -14,6 +14,7 @@ import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
+
 import { useTranslation } from "react-i18next";
 import Button from "../elements/buttons/button";
 
